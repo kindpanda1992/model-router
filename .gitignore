@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/data/
+g4f_har/
+g4f_media/
+.env

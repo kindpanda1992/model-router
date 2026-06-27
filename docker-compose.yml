@@ -1,0 +1,69 @@
+services:
+  g4f:
+    image: hlohaus789/g4f:latest
+    container_name: g4f
+    ports:
+      - "8080:8080"
+      - "7900:7900"
+    restart: unless-stopped
+    volumes:
+      - ./g4f_har:/app/har_and_cookies
+      - ./g4f_media:/app/generated_media
+    networks:
+      - router-net
+
+  deepseek:
+    image: vinlic/deepseek-free-api:latest
+    container_name: free-deepseek
+    restart: unless-stopped
+    networks:
+      - router-net
+
+  qwen:
+    image: vinlic/qwen-free-api:latest
+    container_name: free-qwen
+    restart: unless-stopped
+    networks:
+      - router-net
+
+  glm:
+    image: vinlic/glm-free-api:latest
+    container_name: free-glm
+    restart: unless-stopped
+    networks:
+      - router-net
+
+  kimi:
+    image: vinlic/kimi-free-api:latest
+    container_name: free-kimi
+    restart: unless-stopped
+    networks:
+      - router-net
+
+  doubao:
+    image: vinlic/doubao-free-api:latest
+    container_name: free-doubao
+    restart: unless-stopped
+    networks:
+      - router-net
+
+  router:
+    build: .
+    container_name: model-router
+    ports:
+      - "8888:8888"
+    restart: unless-stopped
+    volumes:
+      - router_data:/data
+    environment:
+      - FAILURE_THRESHOLD=3
+      - RECOVERY_MINUTES=5
+    networks:
+      - router-net
+
+networks:
+  router-net:
+    driver: bridge
+
+volumes:
+  router_data:
